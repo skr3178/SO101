@@ -1,0 +1,492 @@
+#usda 1.0
+(
+    customLayerData = {
+        dictionary audioSettings = {
+            double dopplerLimit = 2
+            double dopplerScale = 1
+            double nonSpatialTimeScale = 1
+            double spatialTimeScale = 1
+            double speedOfSound = 340
+        }
+        dictionary cameraSettings = {
+            dictionary Front = {
+                double3 position = (1000.000000000002, -6.661338147750953e-13, 0)
+                double radius = 500
+            }
+            dictionary Perspective = {
+                double3 position = (2.28827404125891, 2.288274041258912, 2.2882741059830143)
+                double radius = 585.7486162142357
+                double3 target = (-3.978038920493532e-8, -3.978038654040006e-8, 7.956076819581881e-8)
+            }
+            dictionary Right = {
+                double3 position = (0, -1000, -2.220446049250313e-13)
+                double radius = 500
+            }
+            dictionary Top = {
+                double3 position = (-6.696715855715558, -0.0885503062410114, 1000)
+                double radius = 25.431251525878906
+            }
+            string boundCamera = "/OmniverseKit_Persp"
+        }
+        dictionary omni_layer = {
+            string authoring_layer = "./franka_block_stacking.usd"
+            dictionary locked = {
+            }
+            dictionary muteness = {
+            }
+        }
+        dictionary renderSettings = {
+            double "rtx:post:chromaticAberration:strengthR" = 0.004999999888241291
+            double "rtx:post:taa:alpha" = 0.10000000149011612
+        }
+    }
+    defaultPrim = "Stage"
+    metersPerUnit = 1
+    timeCodesPerSecond = 60
+    upAxis = "Z"
+)
+
+def Xform "Stage"
+{
+    def "Azure" (
+        prepend references = @https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/4.5/Isaac/Samples/Leonardo/Props/azure_kinect.usd@
+    )
+    {
+        double3 xformOp:rotateZYX = (-159.99999555159803, 6.910109670530649e-15, 180)
+        double3 xformOp:scale = (1, 0.9999993676318001, 0.9999993676318001)
+        double3 xformOp:translate = (0.47700056933820617, 1.0506902065152433, 0.654078275380211)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZYX", "xformOp:scale"]
+
+        over "ID13_001" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+        }
+
+        over "ID13_001frA" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+        }
+
+        over "ID13_001jEI" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+        }
+
+        over "ID13_001m4u" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+        }
+
+        over "ID13_001pR3" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+        }
+    }
+
+    def Xform "Franka"
+    {
+        double3 xformOp:rotateZYX = (0, 0, 0)
+        double3 xformOp:scale = (1, 1, 1)
+        double3 xformOp:translate = (0, 0, 0)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZYX", "xformOp:scale"]
+
+        def "panda" (
+            prepend references = @https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/4.5/Isaac/Robots/Franka/franka_alt_fingers.usd@</panda>
+        )
+        {
+            float physxArticulation:sleepThreshold
+            int physxArticulation:solverPositionIterationCount = 64
+            int physxArticulation:solverVelocityIterationCount = 64
+            float physxArticulation:stabilizationThreshold
+            double3 xformOp:translate = (0, 0, 0)
+
+            over "panda_link0"
+            {
+                over "geometry"
+                {
+                    over "ID3_000" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                    }
+
+                    over "ID3_000frA" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                    }
+
+                    over "ID3_000jEI" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                    }
+
+                    over "ID3_000m4u" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                    }
+
+                    over "ID3_000pR3" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                    }
+
+                    over "logo_decals" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                        over "polySurface8" (
+                            prepend apiSchemas = ["MaterialBindingAPI"]
+                        )
+                        {
+                        }
+                    }
+
+                    over "cables_connected"
+                    {
+                        over "extrudedSurface1" (
+                            prepend apiSchemas = ["MaterialBindingAPI"]
+                        )
+                        {
+                        }
+
+                        over "extrudedSurface2" (
+                            prepend apiSchemas = ["MaterialBindingAPI"]
+                        )
+                        {
+                        }
+
+                        over "pCylinder1" (
+                            prepend apiSchemas = ["MaterialBindingAPI"]
+                        )
+                        {
+                        }
+
+                        over "pCylinder2" (
+                            prepend apiSchemas = ["MaterialBindingAPI"]
+                        )
+                        {
+                        }
+                    }
+                }
+            }
+
+            over "panda_link1"
+            {
+                over "geometry"
+                {
+                    over "ID3_000" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                    }
+                }
+            }
+
+            over "panda_link2"
+            {
+                over "geometry"
+                {
+                    over "ID3_000" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                    }
+                }
+            }
+
+            over "panda_link3"
+            {
+                over "geometry"
+                {
+                    over "ID17_001" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                    }
+
+                    over "ID17_001frA" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                    }
+                }
+            }
+
+            over "panda_link4"
+            {
+                over "geometry"
+                {
+                    over "ID25_000" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                    }
+
+                    over "ID25_000frA" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                    }
+                }
+            }
+
+            over "panda_link5"
+            {
+                over "geometry"
+                {
+                    over "ID11_000" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                    }
+
+                    over "ID11_000frA" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                    }
+                }
+            }
+
+            over "panda_link6"
+            {
+                over "geometry"
+                {
+                    over "ID389_001" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                    }
+
+                    over "ID389_001frA" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                    }
+
+                    over "ID389_001jEI" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                    }
+
+                    over "ID389_001m4u" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                    }
+
+                    over "ID389_001pR3" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                    }
+
+                    over "ID389_001snf" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                    }
+
+                    over "ID389_001wdn" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                    }
+
+                    over "ID389_001z0P" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                    }
+
+                    over "ID389_0012M1" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                    }
+                }
+            }
+
+            over "panda_link7"
+            {
+                over "geometry"
+                {
+                    over "ID1683_001" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                    }
+
+                    over "ID1683_001frA" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                    }
+
+                    over "ID1683_001jEI" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                    }
+                }
+            }
+
+            over "panda_hand"
+            {
+                over "geometry"
+                {
+                    over "panda_hand"
+                    {
+                        over "ID234_001" (
+                            prepend apiSchemas = ["MaterialBindingAPI"]
+                        )
+                        {
+                        }
+
+                        over "ID234_001frA" (
+                            prepend apiSchemas = ["MaterialBindingAPI"]
+                        )
+                        {
+                        }
+
+                        over "ID234_001jEI" (
+                            prepend apiSchemas = ["MaterialBindingAPI"]
+                        )
+                        {
+                        }
+
+                        over "ID234_001m4u" (
+                            prepend apiSchemas = ["MaterialBindingAPI"]
+                        )
+                        {
+                        }
+                    }
+
+                    over "realsense"
+                    {
+                        over "ID4_000" (
+                            prepend apiSchemas = ["MaterialBindingAPI"]
+                        )
+                        {
+                        }
+
+                        over "ID4_000frA" (
+                            prepend apiSchemas = ["MaterialBindingAPI"]
+                        )
+                        {
+                        }
+
+                        over "ID4_000jEI" (
+                            prepend apiSchemas = ["MaterialBindingAPI"]
+                        )
+                        {
+                        }
+
+                        over "ID4_000m4u" (
+                            prepend apiSchemas = ["MaterialBindingAPI"]
+                        )
+                        {
+                        }
+                    }
+                }
+            }
+
+            over "panda_leftfinger"
+            {
+                over "geometry"
+                {
+                    over "ID27" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                    }
+
+                    over "ID27fa3" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                    }
+
+                    over "ID27SVM" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                    }
+                }
+            }
+
+            over "panda_rightfinger"
+            {
+                over "geometry"
+                {
+                    over "ID27" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                    }
+
+                    over "ID27fa3" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                    }
+
+                    over "ID27SVM" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                    }
+                }
+            }
+        }
+    }
+
+    def "DemoTable" (
+        prepend references = @https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/4.5/Isaac/Props/Mounts/textured_table.usd@
+    )
+    {
+        double3 xformOp:rotateZYX = (0, 0, 90)
+        double3 xformOp:scale = (1, 1, 1)
+        double3 xformOp:translate = (0.19999999552965164, 0, 0)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZYX", "xformOp:scale"]
+
+        over "simple_table"
+        {
+            over "DemoTable" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                over "subset" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    uniform token familyName = "materialBind"
+                }
+
+                over "subset_1" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    uniform token familyName = "materialBind"
+                }
+            }
+
+            over "CollisionCube" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+            }
+        }
+    }
+}
+
